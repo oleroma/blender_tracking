@@ -40,6 +40,7 @@ A Blender extension designed to automatically extract and apply input values fro
 ## Notes
 - Tracked groups and collections are listed per scene, but the tracking file combines the targets of all scenes. Saving from any scene writes the complete file, and Import applies values to the tracked groups of all scenes. The panel shows a note when other scenes have targets.
 - **Tracking Enabled** and the tracking file path are also stored per scene; the active scene's values decide whether and where the file is written.
+- A `.blend` that tracks no groups or collections never replaces a tracking file that holds tracked values, so other files saved in the same folder leave it alone. The panel says when this happens. A copy of a `.blend` keeps its targets and still writes to the same file: give the copy its own path or untick **Tracking Enabled** in it.
 - If an automatic export fails, the error is shown in the panel and printed to the system console.
 - Float values are rounded to 4 decimals, so smaller edits are neither exported nor detected in the diff.
 - Hidden (Ctrl+H) inputs are tracked as well, since their values still affect the result.
